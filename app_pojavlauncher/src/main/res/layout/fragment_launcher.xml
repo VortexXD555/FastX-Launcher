@@ -38,7 +38,7 @@
 				<TextView
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:text="FASTX"
+					android:text="@string/fastx_brand_title"
 					android:textColor="@color/minebutton_color"
 					android:textSize="@dimen/_26ssp"
 					android:textStyle="bold"
@@ -47,7 +47,7 @@
 				<TextView
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:text="MINECRAFT JAVA EDITION"
+					android:text="@string/fastx_brand_subtitle"
 					android:textColor="@color/secondary_text"
 					android:textSize="@dimen/_10ssp"
 					android:letterSpacing="0.16" />
