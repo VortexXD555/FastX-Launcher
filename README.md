@@ -157,4 +157,4 @@ We welcome community feedback and suggestions for our roadmap.  Please feel free
 
 ## Build validation
 
-GitHub Actions is used to validate Android builds for this fork. The `Android CI` workflow produces debug APK artifacts when a workflow run completes successfully. A successful workflow run is required before treating any APK as ready to install.
+GitHub Actions is used to validate Android builds for this fork. The `Android CI` workflow produces debug APK artifacts when a workflow run completes successfully. A successful workflow run is required before treating any APK as ready to install. Build artifacts are published under the workflow run's Artifacts section.
