@@ -19,12 +19,13 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Comparator;
+
+import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
 
 /** FastX resource-pack import and local pack manager. */
 public class FastXResourcePackActivity extends AppCompatActivity {
@@ -36,7 +37,7 @@ public class FastXResourcePackActivity extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        packsDir = new File(Tools.DIR_GAME_NEW, "resourcepacks");
+        packsDir = new File(Tools.getGameDirPath(LauncherProfiles.getCurrentProfile()), "resourcepacks");
         if (!packsDir.exists()) packsDir.mkdirs();
 
         LinearLayout root = new LinearLayout(this);
