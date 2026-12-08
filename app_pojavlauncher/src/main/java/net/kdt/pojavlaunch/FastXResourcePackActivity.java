@@ -6,7 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.view.Gravity;
-import android.view.View;
+import android.view.View;\nimport android.view.animation.DecelerateInterpolator;\nimport android.graphics.Color;\nimport android.graphics.drawable.GradientDrawable;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -46,25 +46,25 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         root.setBackgroundColor(0xFF101713);
 
         TextView title = new TextView(this);
-        title.setText("FASTX  •  RESOURCE PACKS");
+        title.setText("FASTX  /  LIBRARY");
         title.setTextColor(0xFF00E676);
-        title.setTextSize(22);
+        title.setTextSize(13);\n        title.setLetterSpacing(0.12f);
         title.setGravity(Gravity.CENTER_VERTICAL);
         root.addView(title, new LinearLayout.LayoutParams(-1, dp(54)));
 
         TextView hint = new TextView(this);
-        hint.setText("Import .zip packs into your Minecraft resourcepacks folder. Enable them in Minecraft: Options → Resource Packs.");
+        hint.setText("Resource Pack Studio");\n        hint.setTextSize(26);\n        hint.setTypeface(null, 1);
         hint.setTextColor(0xFFE0E8E2);
-        hint.setTextSize(14);
+        hint.setTextSize(26);
         root.addView(hint, new LinearLayout.LayoutParams(-1, -2));
 
         Button add = new Button(this);
-        add.setText("＋  IMPORT RESOURCE PACK (.ZIP)");
+        add.setText("＋  IMPORT RESOURCE PACK");\n        add.setAllCaps(false);\n        add.setTextColor(Color.WHITE);\n        add.setBackground(pill(0xFF00C968));\n        add.setElevation(dp(3));
         add.setOnClickListener(v -> importPack.launch(new String[]{"application/zip", "application/octet-stream"}));
         root.addView(add, new LinearLayout.LayoutParams(-1, dp(52)));
 
         TextView heading = new TextView(this);
-        heading.setText("INSTALLED PACKS");
+        heading.setText("INSTALLED PACKS  •  ZIP");
         heading.setTextColor(0xFF00E676);
         heading.setTextSize(16);
         heading.setPadding(0, dp(18), 0, dp(8));
@@ -77,7 +77,7 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         Button close = new Button(this);
-        close.setText("BACK");
+        close.setText("BACK TO LAUNCHER");\n        close.setAllCaps(false);\n        close.setTextColor(Color.WHITE);\n        close.setBackground(pill(0xFF183A28));
         close.setOnClickListener(v -> finish());
         root.addView(close, new LinearLayout.LayoutParams(-1, dp(48)));
         setContentView(root);
@@ -125,9 +125,9 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         File[] files = packsDir.listFiles((dir, name) -> name.toLowerCase(java.util.Locale.ROOT).endsWith(".zip"));
         if (files == null || files.length == 0) {
             TextView empty = new TextView(this);
-            empty.setText("No resource packs imported yet.");
+            empty.setText("No packs yet\\nImport a ZIP to build your collection.");
             empty.setTextColor(0xFFB8C7BD);
-            empty.setPadding(0, dp(12), 0, dp(12));
+            empty.setGravity(Gravity.CENTER);\n            empty.setPadding(0, dp(28), 0, dp(28));\n            empty.setBackground(pill(0xFF101F16));
             list.addView(empty);
             return;
         }
@@ -135,14 +135,14 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         for (File file : files) {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, dp(6), 0, dp(6));
+            row.setPadding(dp(10), dp(8), dp(8), dp(8));\n            row.setBackground(pill(0xFF101F16));\n            LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(-1, -2);\n            rowParams.bottomMargin = dp(8);
             TextView name = new TextView(this);
             name.setText(file.getName());
             name.setTextColor(0xFFFFFFFF);
             name.setTextSize(14);
             row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
             Button remove = new Button(this);
-            remove.setText("REMOVE");
+            remove.setText("REMOVE");\n            remove.setAllCaps(false);\n            remove.setTextColor(Color.WHITE);\n            remove.setBackground(pill(0xFF294434));
             remove.setOnClickListener(v -> new AlertDialog.Builder(this)
                     .setTitle("Remove resource pack?")
                     .setMessage(file.getName())
@@ -153,11 +153,11 @@ public class FastXResourcePackActivity extends AppCompatActivity {
                         refresh();
                     }).show());
             row.addView(remove, new LinearLayout.LayoutParams(-2, dp(48)));
-            list.addView(row);
+            list.addView(row, rowParams);\n            row.setAlpha(0f);\n            row.setTranslationY(dp(8));\n            row.animate().alpha(1f).translationY(0f).setDuration(220).setInterpolator(new DecelerateInterpolator()).start();
         }
     }
 
-    private int dp(int value) {
+    private GradientDrawable pill(int color) {\n        GradientDrawable d = new GradientDrawable();\n        d.setColor(color);\n        d.setCornerRadius(dp(14));\n        return d;\n    }\n\n    private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }
