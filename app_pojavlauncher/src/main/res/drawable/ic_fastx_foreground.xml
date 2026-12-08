@@ -4,13 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Compact centered FX monogram, kept inside adaptive-icon safe area. -->
     <path
         android:fillColor="#00E676"
-        android:pathData="M22,23 L57,23 L51,36 L37,36 L37,47 L50,47 L44,60 L37,60 L37,84 L22,84 Z"/>
+        android:pathData="M29,31 L69,31 L63,42 L43,42 L43,49 L59,49 L53,60 L43,60 L43,77 L29,77 Z"/>
     <path
         android:fillColor="#F2FFF6"
-        android:pathData="M55,43 L68,43 L74,54 L80,43 L93,43 L81,63 L93,84 L80,84 L74,73 L68,84 L55,84 L67,63 Z"/>
+        android:pathData="M57,48 L69,48 L75,57 L81,48 L93,48 L82,63 L93,77 L80,77 L75,69 L69,77 L56,77 L68,63 Z"/>
     <path
         android:fillColor="#00E676"
-        android:pathData="M48,18 L66,18 L55,39 L67,39 L43,66 L49,47 L39,47 Z"/>
+        android:pathData="M52,26 L68,26 L58,43 L69,43 L47,65 L52,49 L43,49 Z"/>
 </vector>
