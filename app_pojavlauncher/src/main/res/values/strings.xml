@@ -3,6 +3,8 @@
     <!-- App name part -->
     <string name="app_name">FastX Launcher</string>
     <string name="app_short_name">FastX</string>
+    <string name="fastx_brand_title">FASTX</string>
+    <string name="fastx_brand_subtitle">MINECRAFT JAVA EDITION</string>
 
     <!-- Action bar part -->
 
