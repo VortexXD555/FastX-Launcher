@@ -56,11 +56,11 @@ public class MainMenuFragment extends Fragment {
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
         // FastX card styling and restrained staggered entrance.
-        View[] fastXMenuItems = {mNewsButton, mDiscordButton, mCustomControlButton,
+        Button[] fastXMenuItems = {mNewsButton, mDiscordButton, mCustomControlButton,
                 mResourcePackButton, mModrinthModsButton, mSkinLibraryButton,
                 mInstallJarButton, mShareLogsButton, mOpenDirectoryButton};
         for (int i = 0; i < fastXMenuItems.length; i++) {
-            View item = fastXMenuItems[i];
+            Button item = fastXMenuItems[i];
             item.setBackground(fastXCard());
             item.setTextColor(Color.WHITE);
             item.setTextSize(14f);
