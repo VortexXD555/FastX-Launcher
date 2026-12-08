@@ -1,4 +1,8 @@
-<h1 align="center">PojavLauncher</h1>
+<h1 align="center">FastX Launcher</h1>
+
+<p align="center"><b>Green-themed Minecraft: Java Edition launcher for Android</b></p>
+
+> FastX Launcher is a community customization project based on the PojavLauncher Android codebase. It is not an official Mojo Launcher copy. Original engine, third-party components, credits, and license notices remain attributed to their respective authors.
 
 <img src="https://github.com/PojavLauncherTeam/PojavLauncher/blob/v3_openjdk/app_pojavlauncher/src/main/assets/pojavlauncher.png" align="left" width="130" height="150" alt="PojavLauncher logo">
 
@@ -36,12 +40,13 @@ For more details, check out our [wiki](https://pojavlauncher.app/)!
 
 ## Introduction
 
-* PojavLauncher is a Minecraft: Java Edition launcher for Android and iOS based on [Boardwalk](https://github.com/zhuowei/Boardwalk)
+* FastX Launcher is an Android-focused, green-themed customization of the PojavLauncher codebase.
+* The underlying project is a Minecraft: Java Edition launcher for Android and iOS based on [Boardwalk](https://github.com/zhuowei/Boardwalk)
 * This launcher can launch almost all available Minecraft versions ranging from rd-132211 to 1.21 snapshots (including Combat Test versions)
 * Modding via Forge and Fabric are also supported.
 * This repository contains source code for Android. For iOS/iPadOS, check out [PojavLauncher_iOS](https://github.com/PojavLauncherTeam/PojavLauncher_iOS).
 
-## Getting PojavLauncher
+## Getting FastX Launcher
 
 You can get PojavLauncher via three methods:
 
@@ -149,3 +154,7 @@ Future plans include:
 * Enhancing the mod installation experience.
 
 We welcome community feedback and suggestions for our roadmap.  Please feel free to open a feature request in our [issue tracker](https://github.com/PojavLauncherTeam/PojavLauncher/issues).
+
+## Build validation
+
+GitHub Actions is used to validate Android builds for this fork. The `Android CI` workflow produces debug APK artifacts when a workflow run completes successfully. A successful workflow run is required before treating any APK as ready to install. Build artifacts are published under the workflow run's Artifacts section.
