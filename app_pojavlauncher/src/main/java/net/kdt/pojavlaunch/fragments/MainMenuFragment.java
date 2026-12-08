@@ -53,6 +53,19 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
+        // FastX entrance: a restrained angled rise with a short stagger.
+        View[] fastXMenuItems = {mNewsButton, mDiscordButton, mCustomControlButton,
+                mResourcePackButton, mModrinthModsButton, mSkinLibraryButton,
+                mInstallJarButton, mShareLogsButton, mOpenDirectoryButton};
+        for (int i = 0; i < fastXMenuItems.length; i++) {
+            View item = fastXMenuItems[i];
+            item.setAlpha(0f);
+            item.setTranslationY(24f);
+            item.setRotation(-1.8f);
+            item.animate().alpha(1f).translationY(0f).rotation(0f)
+                    .setStartDelay(i * 35L).setDuration(280L).start();
+        }
+
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
