@@ -82,7 +82,7 @@
                 android:layout_width="match_parent"
                 android:drawableStart="@drawable/ic_menu_install_jar"
                 android:text="@string/main_install_jar_file"
-                app:layout_constraintTop_toBottomOf="@id/resourcepack_button" />
+                app:layout_constraintTop_toBottomOf="@id/modrinth_mods_button" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/share_logs_button"
