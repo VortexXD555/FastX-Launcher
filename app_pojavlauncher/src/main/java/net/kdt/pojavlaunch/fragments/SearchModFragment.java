@@ -26,6 +26,7 @@ import net.kdt.pojavlaunch.modloaders.modpacks.api.ModpackApi;
 import net.kdt.pojavlaunch.modloaders.modpacks.models.SearchFilters;
 import net.kdt.pojavlaunch.profiles.VersionSelectorDialog;
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
+import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
 
 public class SearchModFragment extends Fragment implements ModItemAdapter.SearchResultCallback {
 
@@ -62,6 +63,7 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         modpackApi = new ModrinthApi();
+        mSearchFilters.mcVersion = LauncherProfiles.getCurrentProfile().lastVersionId;
     }
 
     @Override
