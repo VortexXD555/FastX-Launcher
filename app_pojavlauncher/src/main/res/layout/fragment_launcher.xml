@@ -1,233 +1,266 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools"
-	android:id="@+id/fragment_menu_main"
-	android:gravity="top"
-	android:layout_width="fill_parent"
-	android:layout_height="fill_parent"
-	android:orientation="vertical"
-	android:background="@color/background_app"
-	>
-	<TextView
-		android:id="@+id/fastx_header"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-		android:layout_marginStart="@dimen/_18sdp"
-		android:layout_marginTop="@dimen/_14sdp"
-		android:text="FASTX LAUNCHER"
-		android:textColor="@color/primary_text"
-		android:textSize="22sp"
-		android:textStyle="bold"
-		android:letterSpacing="0.08"
-		app:layout_constraintTop_toTopOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="parent" />
-	<TextView
-		android:id="@+id/fastx_tagline"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-		android:layout_marginStart="@dimen/_18sdp"
-		android:layout_marginTop="2dp"
-		android:text="YOUR JAVA EDITION HUB"
-		android:textColor="@color/secondary_text"
-		android:textSize="10sp"
-		android:letterSpacing="0.16"
-		app:layout_constraintTop_toBottomOf="@id/fastx_header"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="parent" />
-	<ScrollView
-		android:layout_width="match_parent"
-		android:layout_height="0dp"
-		app:layout_constraintTop_toBottomOf="@id/fastx_tagline"
-		app:layout_constraintBottom_toTopOf="@id/mc_version_spinner">
-		<androidx.constraintlayout.widget.ConstraintLayout
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content">
-			<androidx.constraintlayout.widget.Guideline
-				android:id="@+id/center_guideline"
-				android:layout_width="0dp"
-				android:layout_height="0dp"
-				android:orientation="vertical"
-				app:layout_constraintGuide_percent="0.5"/>
-			<com.kdt.mcgui.LauncherMenuButton
-				android:id="@+id/news_button"
-				style="@style/LauncherMenuButton.Universal"
-				android:layout_width="0dp"
-				android:text="@string/mcl_tab_wiki"
-				android:drawableStart="@drawable/ic_menu_news"
-				app:layout_constraintTop_toTopOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toStartOf="@id/social_divider" />
-			<View
-				android:id="@+id/social_divider"
-				style="@style/LauncherFragment_Divider"
-				android:layout_marginVertical="@dimen/padding_large"
-				app:layout_constraintTop_toTopOf="parent"
-				app:layout_constraintStart_toStartOf="@id/center_guideline"
-				app:layout_constraintEnd_toEndOf="@id/center_guideline"
-				app:layout_constraintBottom_toBottomOf="@id/news_button"/>
-			<com.kdt.mcgui.LauncherMenuButton
-				android:id="@+id/discord_button"
-				style="@style/LauncherMenuButton.Universal"
-				android:layout_width="0dp"
-				android:text="@string/mcl_button_discord"
-				android:drawableStart="@drawable/ic_discord"
-				app:layout_constraintTop_toTopOf="parent"
-				app:layout_constraintStart_toEndOf="@id/social_divider"
-				app:layout_constraintEnd_toEndOf="parent"/>
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fragment_menu_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_app">
 
+    <TextView
+        android:id="@+id/fastx_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_18sdp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:text="FASTX LAUNCHER"
+        android:textColor="@color/primary_text"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-			android:id="@+id/custom_control_button"
+    <TextView
+        android:id="@+id/fastx_tagline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_18sdp"
+        android:layout_marginTop="2dp"
+        android:text="YOUR JAVA EDITION HUB"
+        android:textColor="@color/secondary_text"
+        android:textSize="10sp"
+        android:letterSpacing="0.16"
+        app:layout_constraintTop_toBottomOf="@id/fastx_header"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_8sdp"
+        app:layout_constraintTop_toBottomOf="@id/fastx_tagline"
+        app:layout_constraintBottom_toTopOf="@id/mc_version_spinner">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/center_guideline"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5"/>
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/news_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
-                android:drawableStart="@drawable/ic_menu_custom_controls"
-                android:text="Controls"
-                app:layout_constraintTop_toBottomOf="@id/news_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/center_guideline"
+                android:layout_height="@dimen/_62sdp"
                 android:layout_marginStart="@dimen/_12sdp"
                 android:layout_marginEnd="@dimen/_4sdp"
-                android:layout_marginVertical="@dimen/_3sdp"/>
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@drawable/ic_menu_news"
+                android:text="Discover"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/center_guideline"/>
 
-            android:id="@+id/resourcepack_button"
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/discord_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
-                android:drawableStart="@drawable/ic_folder"
-                android:text="Resource Packs"
-                app:layout_constraintTop_toBottomOf="@id/discord_button"
-                app:layout_constraintStart_toEndOf="@id/center_guideline"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_height="@dimen/_62sdp"
                 android:layout_marginStart="@dimen/_4sdp"
                 android:layout_marginEnd="@dimen/_12sdp"
-                android:layout_marginVertical="@dimen/_3sdp"/>
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@drawable/ic_discord"
+                android:text="Community"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/center_guideline"
+                app:layout_constraintEnd_toEndOf="parent"/>
 
-            android:id="@+id/modrinth_mods_button"
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/custom_control_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
-                android:drawableStart="@drawable/ic_modrinth"
-                android:text="Mods"
-                app:layout_constraintTop_toBottomOf="@id/custom_control_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/center_guideline"
+                android:layout_height="@dimen/_58sdp"
                 android:layout_marginStart="@dimen/_12sdp"
                 android:layout_marginEnd="@dimen/_4sdp"
-                android:layout_marginVertical="@dimen/_3sdp"/>
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@drawable/ic_menu_custom_controls"
+                android:text="Controls"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/news_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/center_guideline"/>
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/resourcepack_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_58sdp"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@drawable/ic_folder"
+                android:text="Resource Packs"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/discord_button"
+                app:layout_constraintStart_toEndOf="@id/center_guideline"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/modrinth_mods_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_58sdp"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@drawable/ic_modrinth"
+                android:text="Mods"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/custom_control_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/center_guideline"/>
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/skin_library_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_58sdp"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@drawable/ic_edit_profile"
+                android:text="Skins"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/resourcepack_button"
+                app:layout_constraintStart_toEndOf="@id/center_guideline"
+                app:layout_constraintEnd_toEndOf="parent"/>
 
             <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/fabric_install_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
+                android:layout_height="@dimen/_58sdp"
+                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/fastx_card"
                 android:drawableStart="@drawable/ic_modrinth"
                 android:text="Install Fabric"
-                app:layout_constraintTop_toBottomOf="@id/skin_library_button"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/modrinth_mods_button"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginHorizontal="@dimen/_12sdp"
-                android:layout_marginVertical="@dimen/_2sdp"/>
+                app:layout_constraintEnd_toEndOf="parent"/>
 
-            android:id="@+id/skin_library_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="0dp"
-                android:drawableStart="@drawable/ic_edit_profile"
-                android:text="Skins"
-                app:layout_constraintTop_toBottomOf="@id/resourcepack_button"
-                app:layout_constraintStart_toEndOf="@id/center_guideline"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginStart="@dimen/_4sdp"
-                android:layout_marginEnd="@dimen/_12sdp"
-                android:layout_marginVertical="@dimen/_3sdp"/>
-            
             <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/install_jar_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
+                android:layout_height="@dimen/_54sdp"
+                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/fastx_card"
                 android:drawableStart="@drawable/ic_menu_install_jar"
                 android:text="@string/main_install_jar_file"
-                app:layout_constraintTop_toBottomOf="@id/fabric_install_button" 
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/fabric_install_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/share_logs_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_54sdp"
+                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@android:drawable/ic_menu_share"
+                android:text="@string/main_share_logs"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/install_jar_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/open_files_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_54sdp"
+                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:background="@drawable/fastx_card"
+                android:drawableStart="@drawable/ic_folder"
+                android:text="@string/mcl_button_open_directory"
+                android:textColor="@color/primary_text"
+                android:textAllCaps="false"
+                app:layout_constraintTop_toBottomOf="@id/share_logs_button"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginHorizontal="@dimen/_12sdp"
-                android:layout_marginVertical="@dimen/_2sdp"/>
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
-			<com.kdt.mcgui.LauncherMenuButton
-				android:id="@+id/share_logs_button"
-				style="@style/LauncherMenuButton.Universal"
-				android:layout_width="0dp"
-				android:drawableStart="@android:drawable/ic_menu_share"
-				android:text="@string/main_share_logs"
-				app:layout_constraintTop_toBottomOf="@id/install_jar_button" 
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginHorizontal="@dimen/_12sdp"
-                android:layout_marginVertical="@dimen/_2sdp"/>
+    <com.kdt.mcgui.mcVersionSpinner
+        android:id="@+id/mc_version_spinner"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_52sdp"
+        android:background="@color/background_bottom_bar"
+        android:drawableEnd="@drawable/spinner_arrow"
+        app:drawableEndSize="@dimen/padding_heavy"
+        app:drawableStartIntegerScaling="true"
+        app:drawableStartSize="@dimen/_36sdp"
+        app:drawableEndPadding="@dimen/_1sdp"
+        app:layout_constraintBottom_toTopOf="@id/play_button"
+        app:layout_constraintEnd_toStartOf="@+id/edit_profile_button"
+        app:layout_constraintStart_toStartOf="parent"/>
 
-			<com.kdt.mcgui.LauncherMenuButton
-				android:id="@+id/open_files_button"
-				style="@style/LauncherMenuButton.Universal"
-				android:layout_width="0dp"
-				android:drawableStart="@drawable/ic_folder"
-				android:text="@string/mcl_button_open_directory"
-				app:layout_constraintTop_toBottomOf="@id/share_logs_button" 
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginHorizontal="@dimen/_12sdp"
-                android:layout_marginVertical="@dimen/_2sdp"/>
-		</androidx.constraintlayout.widget.ConstraintLayout>
-	</ScrollView>
+    <ImageButton
+        android:id="@+id/edit_profile_button"
+        android:layout_width="@dimen/_52sdp"
+        android:layout_height="@dimen/_52sdp"
+        android:background="@color/background_bottom_bar"
+        android:src="@drawable/ic_edit_profile"
+        app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/mc_version_spinner"/>
 
-	<com.kdt.mcgui.mcVersionSpinner
-		android:id="@+id/mc_version_spinner"
-		android:layout_width="0dp"
-		android:layout_height="@dimen/_52sdp"
-		android:background="@android:color/transparent"
-		android:drawableEnd="@drawable/spinner_arrow"
+    <View
+        android:id="@+id/_background_display_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/background_bottom_bar"
+        android:translationZ="-1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="@id/mc_version_spinner"/>
 
-		app:drawableEndSize="@dimen/padding_heavy"
-		app:drawableStartIntegerScaling="true"
-		app:drawableStartSize="@dimen/_36sdp"
-		app:drawableEndPadding="@dimen/_1sdp"
-
-		app:layout_constraintBottom_toTopOf="@id/play_button"
-		app:layout_constraintEnd_toStartOf="@+id/edit_profile_button"
-		app:layout_constraintStart_toStartOf="parent" />
-
-	<ImageButton
-		android:id="@+id/edit_profile_button"
-		android:layout_width="@dimen/_52sdp"
-		android:layout_height="@dimen/_52sdp"
-		android:background="?android:attr/selectableItemBackground"
-
-		android:src="@drawable/ic_edit_profile"
-		app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
-
-
-	<!-- This view is for cosmetic purpose only -->
-	<View
-		android:id="@+id/_background_display_view"
-		android:layout_width="match_parent"
-		android:layout_height="0dp"
-		android:background="@color/background_bottom_bar"
-		android:translationZ="-1dp"
-
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintTop_toTopOf="@id/mc_version_spinner" />
-
-	<com.kdt.mcgui.MineButton
-		android:id="@+id/play_button"
-		android:layout_width="match_parent"
-		android:layout_height="@dimen/_62sdp"
-
-		android:layout_marginHorizontal="@dimen/_17sdp"
-		android:layout_marginBottom="@dimen/_15sdp"
-
-		android:textAllCaps="true"
-		android:text="@string/main_play"
-		app:layout_constraintBottom_toBottomOf="parent"
-		/>
-
+    <com.kdt.mcgui.MineButton
+        android:id="@+id/play_button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_62sdp"
+        android:layout_marginHorizontal="@dimen/_17sdp"
+        android:layout_marginBottom="@dimen/_15sdp"
+        android:textAllCaps="true"
+        android:text="@string/main_play"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
-
