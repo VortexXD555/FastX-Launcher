@@ -58,7 +58,6 @@ public class FastXResourcePackActivity extends AppCompatActivity {
 
         TextView hint = new TextView(this);
         hint.setText("Resource Pack Studio");
-        hint.setTextSize(26);
         hint.setTypeface(null, 1);
         hint.setTextColor(0xFFE0E8E2);
         hint.setTextSize(26);
