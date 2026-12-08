@@ -390,6 +390,11 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         public View getView(int position, View convertView, @NonNull ViewGroup parent) {
             View view = getDropDownView(position, convertView, parent);
             view.findViewById(R.id.delete_account_button).setVisibility(View.GONE);
+            // Keep the selected Minecraft account visible while clearly branding the launcher.
+            if (position > 0) {
+                ExtendedTextView accountLabel = view.findViewById(R.id.account_item);
+                accountLabel.setText("FASTX  •  " + super.getItem(position));
+            }
             return view;
         }
 
