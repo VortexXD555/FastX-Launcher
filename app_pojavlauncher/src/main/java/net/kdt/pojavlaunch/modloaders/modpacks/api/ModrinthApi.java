@@ -2,6 +2,8 @@ package net.kdt.pojavlaunch.modloaders.modpacks.api;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import android.net.Uri;
+
 import com.kdt.mcgui.ProgressLayout;
 
 import net.kdt.pojavlaunch.R;
@@ -13,6 +15,8 @@ import net.kdt.pojavlaunch.modloaders.modpacks.models.ModrinthIndex;
 import net.kdt.pojavlaunch.modloaders.modpacks.models.SearchFilters;
 import net.kdt.pojavlaunch.modloaders.modpacks.models.SearchResult;
 import net.kdt.pojavlaunch.progresskeeper.DownloaderProgressWrapper;
+import net.kdt.pojavlaunch.utils.DownloadUtils;
+import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
 import net.kdt.pojavlaunch.utils.ZipUtils;
 
 import java.io.File;
@@ -97,9 +101,10 @@ public class ModrinthApi implements ModpackApi{
             mcNames[i] = version.get("game_versions").getAsJsonArray().get(0).getAsString();
             urls[i] = version.get("files").getAsJsonArray().get(0).getAsJsonObject().get("url").getAsString();
             // Assume there may not be hashes, in case the API changes
-            JsonObject hashesMap = version.getAsJsonArray("files").get(0).getAsJsonObject()
-                    .get("hashes").getAsJsonObject();
-            if(hashesMap == null || hashesMap.get("sha1") == null){
+            JsonObject file = version.getAsJsonArray("files").get(0).getAsJsonObject();
+            JsonObject hashesMap = file.has("hashes") && file.get("hashes").isJsonObject()
+                    ? file.getAsJsonObject("hashes") : null;
+            if(hashesMap == null || !hashesMap.has("sha1") || hashesMap.get("sha1").isJsonNull()){
                 hashes[i] = null;
                 continue;
             }
@@ -112,7 +117,31 @@ public class ModrinthApi implements ModpackApi{
 
     @Override
     public ModLoader installMod(ModDetail modDetail, int selectedVersion) throws IOException{
-        //TODO considering only modpacks for now
+        if (!modDetail.isModpack) {
+            // Install a single Modrinth mod into the currently selected Minecraft profile.
+            String downloadUrl = modDetail.versionUrls[selectedVersion];
+            String fileName = Uri.parse(downloadUrl).getLastPathSegment();
+            if (fileName == null || fileName.trim().isEmpty()) {
+                fileName = modDetail.id + ".jar";
+            }
+            File modsDirectory = new File(Tools.getGameDirPath(LauncherProfiles.getCurrentProfile()), "mods");
+            if (!modsDirectory.exists() && !modsDirectory.mkdirs()) {
+                throw new IOException("Unable to create the mods folder");
+            }
+            File destination = new File(modsDirectory, new File(fileName).getName());
+            final String sha1 = modDetail.versionHashes[selectedVersion];
+            try {
+                DownloadUtils.ensureSha1(destination, sha1, () -> {
+                    DownloadUtils.downloadFileMonitored(downloadUrl, destination, new byte[8192],
+                            new DownloaderProgressWrapper(R.string.modpack_download_downloading_metadata,
+                                    ProgressLayout.INSTALL_MODPACK));
+                    return null;
+                });
+            } finally {
+                ProgressLayout.clearProgress(ProgressLayout.INSTALL_MODPACK);
+            }
+            return null;
+        }
         return ModpackInstaller.installModpack(modDetail, selectedVersion, this::installMrpack);
     }
 
