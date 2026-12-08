@@ -34,7 +34,7 @@
         android:resizeableActivity="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme">
-        <activity android:name=".FastXResourcePackActivity" android:exported="false" />
+        <activity android:name=".FastXResourcePackActivity" android:exported="false" />\n        <activity android:name=".FastXSkinLibraryActivity" android:exported="false" />
 
         <activity
             android:name=".MissingStorageActivity"
