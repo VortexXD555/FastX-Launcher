@@ -6,6 +6,7 @@ import static net.kdt.pojavlaunch.Tools.shareLog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.MotionEvent;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Toast;
@@ -55,6 +56,14 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
+        View header = view.findViewById(R.id.fastx_header);
+        View tagline = view.findViewById(R.id.fastx_tagline);
+        header.setAlpha(0f);
+        header.setTranslationY(dp(10));
+        header.animate().alpha(1f).translationY(0f).setDuration(420L).start();
+        tagline.setAlpha(0f);
+        tagline.animate().alpha(1f).setStartDelay(120L).setDuration(360L).start();
+
         // FastX card styling and restrained staggered entrance.
         Button[] fastXMenuItems = {mNewsButton, mDiscordButton, mCustomControlButton,
                 mResourcePackButton, mModrinthModsButton, mSkinLibraryButton,
@@ -62,6 +71,14 @@ public class MainMenuFragment extends Fragment {
         for (int i = 0; i < fastXMenuItems.length; i++) {
             Button item = fastXMenuItems[i];
             item.setBackground(fastXCard());
+            item.setOnTouchListener((v, event) -> {
+                if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                    v.animate().scaleX(0.975f).scaleY(0.975f).setDuration(90L).start();
+                } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(150L).start();
+                }
+                return false;
+            });
             item.setTextColor(Color.WHITE);
             item.setTextSize(14f);
             item.setAllCaps(false);
@@ -87,6 +104,9 @@ public class MainMenuFragment extends Fragment {
         });
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
+        mPlayButton.setAlpha(0f);
+        mPlayButton.setTranslationY(dp(12));
+        mPlayButton.animate().alpha(1f).translationY(0f).setStartDelay(180L).setDuration(360L).start();
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
 
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
@@ -110,7 +130,7 @@ public class MainMenuFragment extends Fragment {
 
     private GradientDrawable fastXCard() {
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(Color.rgb(16, 31, 22));
+        shape.setColor(Color.rgb(18, 38, 26));
         shape.setCornerRadius(dp(14));
         shape.setStroke(dp(1), Color.rgb(35, 68, 48));
         return shape;
