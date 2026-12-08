@@ -48,10 +48,10 @@ def getVersionName = {
     }else {
         if(TAG_PART_COMMIT.toString().trim() == ""){
              //Fallback no repo
-            return ("LOCAL-" + "${getDate()}")
+            return ("FASTX-LOCAL-" + "${getDate()}")
         }else {
             // Used by github actions
-            TAG_STRING =  'gladiolus-' + "${getDate()}" + "-" + TAG_PART_COMMIT.toString().trim()
+            TAG_STRING =  'fastx-' + "${getDate()}" + "-" + TAG_PART_COMMIT.toString().trim()
         }
 
     }
