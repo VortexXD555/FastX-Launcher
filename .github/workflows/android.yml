@@ -42,6 +42,36 @@ jobs:
           sudo apt-get install -y wget
           wget -O app_pojavlauncher/libs/ltw-release.aar https://github.com/PojavLauncherTeam/LTW/releases/latest/download/ltw-release.aar
 
+      - name: Get Android Java 8 runtime
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: app_pojavlauncher/src/main/assets/components/jre
+          workflow_conclusion: success
+          repo: PojavLauncherTeam/android-openjdk-build-multiarch
+          branch: buildjre8
+          name: jre8-pojav
+
+      - name: Get Android Java 17 runtime
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: app_pojavlauncher/src/main/assets/components/jre-new
+          workflow_conclusion: success
+          repo: PojavLauncherTeam/android-openjdk-build-multiarch
+          branch: buildjre17-21
+          name: jre17-pojav
+
+      - name: Get Android Java 21 runtime
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: app_pojavlauncher/src/main/assets/components/jre-21
+          workflow_conclusion: success
+          repo: PojavLauncherTeam/android-openjdk-build-multiarch
+          branch: buildjre17-21
+          name: jre21-pojav
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -55,11 +85,8 @@ jobs:
 
       - name: Build FastX APK
         run: |
-          # Runtime archives are intentionally not bundled here. The launcher
-          # can manage Java runtimes separately; do not package iOS JRE builds.
-          rm -rf app_pojavlauncher/src/main/assets/components/jre
-          rm -rf app_pojavlauncher/src/main/assets/components/jre-new
-          rm -rf app_pojavlauncher/src/main/assets/components/jre-21
+          # Keep the Android Java 8/17/21 runtimes in the APK so Minecraft
+          # versions can select a compatible runtime on first launch.
           gradle :app_pojavlauncher:assembleDebug --no-daemon
           cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/fastXlauncherV1.apk
           md5sum out/fastXlauncherV1.apk > out/fastXlauncherV1.md5
@@ -81,7 +108,7 @@ jobs:
           name: FastX Launcher V1
           body: |
             FastX Launcher V1 test APK.
-            Java runtime is not bundled; install a compatible Java runtime through the launcher's runtime manager before starting Minecraft.
+            Android Java 8, 17 and 21 runtimes are bundled for compatible Minecraft versions.
             This build still requires device testing before being considered stable.
           prerelease: true
           files: |
