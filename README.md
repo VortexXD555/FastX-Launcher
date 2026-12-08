@@ -154,3 +154,7 @@ Future plans include:
 * Enhancing the mod installation experience.
 
 We welcome community feedback and suggestions for our roadmap.  Please feel free to open a feature request in our [issue tracker](https://github.com/PojavLauncherTeam/PojavLauncher/issues).
+
+## Build validation
+
+GitHub Actions is used to validate Android builds for this fork. The `Android CI` workflow produces debug APK artifacts when a workflow run completes successfully. A successful workflow run is required before treating any APK as ready to install.
