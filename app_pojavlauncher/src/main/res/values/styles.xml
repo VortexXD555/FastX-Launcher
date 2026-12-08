@@ -4,6 +4,7 @@
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@style/FastXWindowAnimation</item>
         <item name="android:statusBarColor">@color/background_status_bar</item>
         <item name="android:navigationBarColor">@color/background_app</item>
         <item name="colorAccent">@color/colorAccent</item>
@@ -11,6 +12,10 @@
         <item name="colorControlActivated">@color/colorAccent</item>
         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
         <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+    <style name="FastXWindowAnimation">
+        <item name="android:windowEnterAnimation">@anim/fastx_open</item>
+        <item name="android:windowExitAnimation">@anim/fastx_close</item>
     </style>
     <style name="LauncherFragment_Divider">
         <item name="android:layout_width">@dimen/padding_tiny</item>
