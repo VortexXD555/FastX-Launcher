@@ -9,6 +9,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Toast;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -53,12 +55,18 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
-        // FastX entrance: a restrained angled rise with a short stagger.
+        // FastX card styling and restrained staggered entrance.
         View[] fastXMenuItems = {mNewsButton, mDiscordButton, mCustomControlButton,
                 mResourcePackButton, mModrinthModsButton, mSkinLibraryButton,
                 mInstallJarButton, mShareLogsButton, mOpenDirectoryButton};
         for (int i = 0; i < fastXMenuItems.length; i++) {
             View item = fastXMenuItems[i];
+            item.setBackground(fastXCard());
+            item.setTextColor(Color.WHITE);
+            item.setTextSize(14f);
+            item.setAllCaps(false);
+            item.setPadding(0, 0, dp(12), 0);
+            item.setElevation(dp(2));
             item.setAlpha(0f);
             item.setTranslationY(24f);
             item.setRotation(-1.8f);
@@ -98,6 +106,18 @@ public class MainMenuFragment extends Fragment {
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
         });
+    }
+
+    private GradientDrawable fastXCard() {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(Color.rgb(16, 31, 22));
+        shape.setCornerRadius(dp(14));
+        shape.setStroke(dp(1), Color.rgb(35, 68, 48));
+        return shape;
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private File getCurrentProfileDirectory() {
