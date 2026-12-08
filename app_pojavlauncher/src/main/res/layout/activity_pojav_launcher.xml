@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent">
+    android:background="@color/background_app">
 
     <com.kdt.mcgui.mcAccountSpinner
         android:id="@+id/account_spinner"
@@ -13,6 +13,7 @@
 
         android:dropDownWidth="@dimen/_250sdp"
         android:dropDownVerticalOffset="@dimen/_52sdp"
+        android:background="@color/background_bottom_bar"
 
         app:layout_constraintTop_toTopOf="parent" />
 
