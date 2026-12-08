@@ -116,12 +116,24 @@
                 android:layout_marginVertical="@dimen/_2sdp"/>
 
             <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/fabric_install_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:drawableStart="@drawable/ic_modrinth"
+                android:text="Install Fabric"
+                app:layout_constraintTop_toBottomOf="@id/modrinth_mods_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginVertical="@dimen/_2sdp"/>
+
+            <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/skin_library_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
                 android:drawableStart="@drawable/ic_edit_profile"
                 android:text="Skin Library"
-                app:layout_constraintTop_toBottomOf="@id/modrinth_mods_button" 
+                app:layout_constraintTop_toBottomOf="@id/skin_library_button" 
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginHorizontal="@dimen/_12sdp"
