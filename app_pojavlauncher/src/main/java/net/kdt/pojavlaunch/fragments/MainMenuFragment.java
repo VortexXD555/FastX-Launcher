@@ -47,6 +47,7 @@ public class MainMenuFragment extends Fragment {
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
         Button mResourcePackButton = view.findViewById(R.id.resourcepack_button);
         Button mModrinthModsButton = view.findViewById(R.id.modrinth_mods_button);
+        Button mFabricInstallButton = view.findViewById(R.id.fabric_install_button);
         Button mSkinLibraryButton = view.findViewById(R.id.skin_library_button);
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
@@ -66,7 +67,7 @@ public class MainMenuFragment extends Fragment {
 
         // FastX card styling and restrained staggered entrance.
         Button[] fastXMenuItems = {mNewsButton, mDiscordButton, mCustomControlButton,
-                mResourcePackButton, mModrinthModsButton, mSkinLibraryButton,
+                mResourcePackButton, mModrinthModsButton, mFabricInstallButton, mSkinLibraryButton,
                 mInstallJarButton, mShareLogsButton, mOpenDirectoryButton};
         for (int i = 0; i < fastXMenuItems.length; i++) {
             Button item = fastXMenuItems[i];
@@ -96,6 +97,7 @@ public class MainMenuFragment extends Fragment {
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         mResourcePackButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), net.kdt.pojavlaunch.FastXResourcePackActivity.class)));
         mModrinthModsButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null));
+        mFabricInstallButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), FabricInstallFragment.class, FabricInstallFragment.TAG, null));
         mSkinLibraryButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), net.kdt.pojavlaunch.FastXSkinLibraryActivity.class)));
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
         mInstallJarButton.setOnLongClickListener(v->{
