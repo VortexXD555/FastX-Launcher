@@ -2,7 +2,7 @@
 Minecraft Java Edition launcher for Android<br><br>
 
 <b>Developer / Community</b><br>
-Discord: <a href="https://discord.com">_itzzerox</a><br><br>
+Discord: _itzzerox<br><br>
 
 <b>About FastX</b><br>
 FastX Launcher is an Android launcher project for Minecraft Java Edition.<br>
