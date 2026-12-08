@@ -145,7 +145,7 @@
                 android:layout_width="0dp"
                 android:drawableStart="@drawable/ic_menu_install_jar"
                 android:text="@string/main_install_jar_file"
-                app:layout_constraintTop_toBottomOf="@id/skin_library_button" 
+                app:layout_constraintTop_toBottomOf="@id/fabric_install_button" 
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginHorizontal="@dimen/_12sdp"
