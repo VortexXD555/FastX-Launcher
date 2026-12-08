@@ -141,8 +141,7 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         File[] files = packsDir.listFiles((dir, name) -> name.toLowerCase(java.util.Locale.ROOT).endsWith(".zip"));
         if (files == null || files.length == 0) {
             TextView empty = new TextView(this);
-            empty.setText("No packs yet\
-Import a ZIP to build your collection.");
+            empty.setText("No packs yet\\nImport a ZIP to build your collection.");
             empty.setTextColor(0xFFB8C7BD);
             empty.setGravity(Gravity.CENTER);
             empty.setPadding(0, dp(28), 0, dp(28));
