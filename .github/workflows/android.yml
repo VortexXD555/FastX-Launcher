@@ -37,6 +37,21 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y autoconf python3 python-is-python3 unzip zip systemtap-sdt-dev libxtst-dev libasound2-dev libelf-dev libfontconfig1-dev libx11-dev libxext-dev libxrandr-dev libxrender-dev libxt-dev
+      - name: Adapt Java 17 patch to current OpenJDK config.sub
+        working-directory: openjdk-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("patches/jre_17/android/1_fix_toolchain.diff")
+          s = p.read_text()
+          marker = "diff --git a/make/autoconf/flags-cflags.m4"
+          if marker not in s:
+              raise SystemExit("Expected Java 17 toolchain patch section was not found")
+          # Current OpenJDK config.sub already recognizes aarch64 Android triples;
+          # omit only the obsolete config.sub hunk and keep the remaining Android fixes.
+          s = s[s.index(marker):]
+          p.write_text(s)
+          PY
       - name: Build Java 17 for Android arm64
         working-directory: openjdk-build
         run: |
