@@ -8,6 +8,13 @@
     android:paddingHorizontal="@dimen/fragment_padding_medium">
 
 
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/fabric_land_midline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
     <TextView
         android:id="@+id/title_textview"
         style="@style/TextAppearance.AppCompat.Title"
@@ -45,8 +52,7 @@
         android:paddingVertical="0dp"
         android:paddingStart="7dp"
         android:paddingEnd="7dp"
-        app:layout_constraintEnd_toEndOf="parent"
-
+        app:layout_constraintEnd_toStartOf="@id/fabric_land_midline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/view" />
 
@@ -80,8 +86,8 @@
         android:paddingStart="7dp"
         android:paddingEnd="7dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/fabric_installer_game_ver_spinner" />
+        app:layout_constraintStart_toEndOf="@id/fabric_land_midline"
+        app:layout_constraintTop_toBottomOf="@id/view" />
 
     <ImageView
         android:layout_width="wrap_content"
@@ -111,6 +117,7 @@
         android:minHeight="@dimen/_30sdp"
         android:checked="true"
         app:layout_constraintStart_toStartOf="@+id/fabric_installer_loader_ver_spinner"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/fabric_installer_loader_ver_spinner" />
 
     <LinearLayout
@@ -152,7 +159,7 @@
         app:layout_constraintBottom_toTopOf="@+id/fabric_installer_progress_bar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/fabric_installer_game_ver_spinner"
+        app:layout_constraintTop_toBottomOf="@+id/fabric_installer_only_stable_checkbox"
         app:layout_constraintVertical_bias="1.0" />
 
     <ProgressBar
