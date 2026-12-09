@@ -26,7 +26,7 @@
         android:background="?attr/selectableItemBackground"
         android:src="@drawable/ic_menu_settings"
         android:scaleType="fitCenter"
-        android:contentDescription="@string/mcl_option_settings"
+        android:contentDescription="Settings"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
 
