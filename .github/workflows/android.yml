@@ -37,6 +37,43 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y autoconf python3 python-is-python3 unzip zip systemtap-sdt-dev libxtst-dev libasound2-dev libelf-dev libfontconfig1-dev libx11-dev libxext-dev libxrandr-dev libxrender-dev libxt-dev
+      - name: Build Java 17 for Android arm64
+        working-directory: openjdk-build
+        run: |
+          export TARGET_VERSION=17
+          bash 1_ci_build_arch_aarch64.sh
+      - name: Package Java 17 runtime for FastX
+        working-directory: openjdk-build
+        run: |
+          set -e
+          mkdir -p fastx-jre17/work fastx-jre17/work1 fastx-jre17/out
+          IN="$GITHUB_WORKSPACE/openjdk-build"
+          OUT="$GITHUB_WORKSPACE/openjdk-build/fastx-jre17/out"
+          WORK="$GITHUB_WORKSPACE/openjdk-build/fastx-jre17/work"
+          WORK1="$GITHUB_WORKSPACE/openjdk-build/fastx-jre17/work1"
+          cd "$WORK"
+          tar xf "$(find "$IN" -maxdepth 1 -name 'jre17-arm64-*release.tar.xz' | head -n 1)"
+          rm -rf bin lib/server lib/jexec lib/jvm.cfg
+          find . -name '*.so' -delete
+          rm -f release
+          XZ_OPT="-6 --threads=0" tar cJf "$OUT/universal.tar.xz" *
+          rm -rf "$WORK"/*
+          cd "$WORK"
+          tar xf "$(find "$IN" -maxdepth 1 -name 'jre17-arm64-*release.tar.xz' | head -n 1)"
+          mkdir -p "$WORK1/lib"
+          mv bin "$WORK1/"
+          mv lib/jexec lib/jvm.cfg "$WORK1/lib/"
+          if [ -d lib/server ]; then mv lib/server "$WORK1/lib/"; fi
+          if [ -d lib/client ]; then mv lib/client "$WORK1/lib/"; fi
+          find ./ -name '*.so' -execdir mv {} "$WORK1/lib/" \;
+          mv release "$WORK1/release"
+          XZ_OPT="-6 --threads=0" tar cJf "$OUT/bin-aarch64.tar.xz" -C "$WORK1" .
+          echo "$GITHUB_SHA" > "$OUT/version"
+      - name: Upload Java 17 runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: fastx-jre17-arm64
+          path: openjdk-build/fastx-jre17/out/*
       - name: Build Java 21 for Android arm64
         working-directory: openjdk-build
         run: |
@@ -100,6 +137,12 @@ jobs:
           sudo apt-get install -y wget
           wget -O app_pojavlauncher/libs/ltw-release.aar https://github.com/PojavLauncherTeam/LTW/releases/latest/download/ltw-release.aar
 
+      - name: Download Java 17 runtime
+        uses: actions/download-artifact@v4
+        with:
+          name: fastx-jre17-arm64
+          path: app_pojavlauncher/src/main/assets/components/jre-new
+
       - name: Download Java 21 runtime
         uses: actions/download-artifact@v4
         with:
@@ -119,8 +162,7 @@ jobs:
 
       - name: Build FastX APK
         run: |
-          # Keep the Android Java 8/17/21 runtimes in the APK so Minecraft
-          # versions can select a compatible runtime on first launch.
+          # Java 17 and 21 runtimes are packaged in the APK. Java 8 remains a user-installed legacy runtime.
           gradle :app_pojavlauncher:assembleDebug --no-daemon
           cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/fastXlauncherV1.apk
           md5sum out/fastXlauncherV1.apk > out/fastXlauncherV1.md5
@@ -142,7 +184,7 @@ jobs:
           name: FastX Launcher V1
           body: |
             FastX Launcher V1 test APK.
-            Android Java 8, 17 and 21 runtimes are bundled for compatible Minecraft versions.
+            Android Java 17 and 21 runtimes are bundled. Java 8 legacy runtime can be added separately.
             This build still requires device testing before being considered stable.
           prerelease: true
           files: |
