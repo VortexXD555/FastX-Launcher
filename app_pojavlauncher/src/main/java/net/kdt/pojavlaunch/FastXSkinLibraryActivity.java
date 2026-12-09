@@ -37,16 +37,23 @@ public class FastXSkinLibraryActivity extends BaseActivity {
         if (!directory.exists()) directory.mkdirs();
 
         LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(18), dp(18), dp(18), dp(14));
+        root.setOrientation(LinearLayout.HORIZONTAL);
+        root.setPadding(dp(18), dp(14), dp(18), dp(14));
         root.setBackgroundColor(BG);
+        LinearLayout leftPanel = new LinearLayout(this);
+        leftPanel.setOrientation(LinearLayout.VERTICAL);
+        leftPanel.setPadding(0, 0, dp(16), 0);
+        LinearLayout rightPanel = new LinearLayout(this);
+        rightPanel.setOrientation(LinearLayout.VERTICAL);
+        root.addView(leftPanel, new LinearLayout.LayoutParams(0, -1, 0.38f));
+        root.addView(rightPanel, new LinearLayout.LayoutParams(0, -1, 0.62f));
 
         TextView brand = new TextView(this);
         brand.setText("FASTX  /  PLAYER COSMETICS");
         brand.setTextColor(GREEN);
         brand.setTextSize(12);
         brand.setLetterSpacing(0.12f);
-        root.addView(brand);
+        leftPanel.addView(brand);
 
         TextView title = new TextView(this);
         title.setText("Skin Studio");
@@ -54,14 +61,14 @@ public class FastXSkinLibraryActivity extends BaseActivity {
         title.setTextSize(28);
         title.setTypeface(null, 1);
         title.setPadding(0, dp(5), 0, dp(4));
-        root.addView(title);
+        leftPanel.addView(title);
 
         TextView note = new TextView(this);
         note.setText("Import and preview your Minecraft PNG skins. Saved skins stay on this device.");
         note.setTextColor(0xFFB8C8BE);
         note.setTextSize(14);
         note.setPadding(0, 0, 0, dp(14));
-        root.addView(note);
+        leftPanel.addView(note);
 
         Button add = makeButton("＋  IMPORT SKIN PNG");
         add.setOnClickListener(v -> {
@@ -70,7 +77,7 @@ public class FastXSkinLibraryActivity extends BaseActivity {
             pick.addCategory(Intent.CATEGORY_OPENABLE);
             startActivityForResult(pick, 71);
         });
-        root.addView(add, new LinearLayout.LayoutParams(-1, dp(52)));
+        leftPanel.addView(add, new LinearLayout.LayoutParams(-1, dp(52)));
 
         TextView section = new TextView(this);
         section.setText("YOUR SKINS");
@@ -78,19 +85,19 @@ public class FastXSkinLibraryActivity extends BaseActivity {
         section.setTextSize(13);
         section.setTypeface(null, 1);
         section.setPadding(0, dp(20), 0, dp(10));
-        root.addView(section);
+        rightPanel.addView(section);
 
         ScrollView scroll = new ScrollView(this);
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(list);
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        rightPanel.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         Button back = makeButton("BACK TO LAUNCHER");
         back.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(-1, dp(48));
         backParams.topMargin = dp(10);
-        root.addView(back, backParams);
+        leftPanel.addView(back, backParams);
 
         setContentView(root);
         animateIn(root);
