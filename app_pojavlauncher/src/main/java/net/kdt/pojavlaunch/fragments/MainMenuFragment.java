@@ -70,7 +70,12 @@ public class MainMenuFragment extends Fragment {
         heroPanel.setTranslationY(dp(16));
         heroPanel.setScaleX(0.985f);
         heroPanel.setScaleY(0.985f);
+        // Subtle perspective depth: keeps the home screen readable on a phone.
+        heroPanel.setCameraDistance(dp(1400));
+        heroPanel.setRotationX(2.0f);
+        heroPanel.setRotationY(-1.4f);
         heroPanel.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f)
+                .rotationX(2.0f).rotationY(-1.4f)
                 .setStartDelay(90L).setDuration(420L).start();
 
         // FastX card styling and restrained staggered entrance.
@@ -92,11 +97,15 @@ public class MainMenuFragment extends Fragment {
             item.setTextSize(14f);
             item.setAllCaps(false);
             item.setPadding(0, 0, dp(12), 0);
-            item.setElevation(dp(2));
+            item.setElevation(dp(5));
+            item.setCameraDistance(dp(1400));
+            item.setRotationX(1.5f);
+            item.setRotationY((i % 2 == 0) ? -1.2f : 1.2f);
             item.setAlpha(0f);
             item.setTranslationY(24f);
-            item.setRotation(-1.8f);
-            item.animate().alpha(1f).translationY(0f).rotation(0f)
+            item.animate().alpha(1f).translationY(0f)
+                    .rotationX(1.5f)
+                    .rotationY((i % 2 == 0) ? -1.2f : 1.2f)
                     .setStartDelay(i * 35L).setDuration(280L).start();
         }
 
