@@ -65,6 +65,14 @@ public class MainMenuFragment extends Fragment {
         tagline.setAlpha(0f);
         tagline.animate().alpha(1f).setStartDelay(120L).setDuration(360L).start();
 
+        View heroPanel = view.findViewById(R.id.fastx_hero_panel);
+        heroPanel.setAlpha(0f);
+        heroPanel.setTranslationY(dp(16));
+        heroPanel.setScaleX(0.985f);
+        heroPanel.setScaleY(0.985f);
+        heroPanel.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f)
+                .setStartDelay(90L).setDuration(420L).start();
+
         // FastX card styling and restrained staggered entrance.
         Button[] fastXMenuItems = {mNewsButton, mDiscordButton, mCustomControlButton,
                 mResourcePackButton, mModrinthModsButton, mFabricInstallButton, mSkinLibraryButton,
