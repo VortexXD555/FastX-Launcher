@@ -44,9 +44,16 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         if (!packsDir.exists()) packsDir.mkdirs();
 
         LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(18), dp(18), dp(18), dp(14));
+        root.setOrientation(LinearLayout.HORIZONTAL);
+        root.setPadding(dp(18), dp(14), dp(18), dp(14));
         root.setBackgroundColor(0xFF070F0B);
+        LinearLayout leftPanel = new LinearLayout(this);
+        leftPanel.setOrientation(LinearLayout.VERTICAL);
+        leftPanel.setPadding(0, 0, dp(16), 0);
+        LinearLayout rightPanel = new LinearLayout(this);
+        rightPanel.setOrientation(LinearLayout.VERTICAL);
+        root.addView(leftPanel, new LinearLayout.LayoutParams(0, -1, 0.38f));
+        root.addView(rightPanel, new LinearLayout.LayoutParams(0, -1, 0.62f));
 
         TextView title = new TextView(this);
         title.setText("FASTX  /  LIBRARY");
@@ -54,14 +61,14 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         title.setTextSize(13);
         title.setLetterSpacing(0.12f);
         title.setGravity(Gravity.CENTER_VERTICAL);
-        root.addView(title, new LinearLayout.LayoutParams(-1, dp(54)));
+        leftPanel.addView(title, new LinearLayout.LayoutParams(-1, dp(54)));
 
         TextView hint = new TextView(this);
         hint.setText("Resource Pack Studio");
         hint.setTypeface(null, 1);
         hint.setTextColor(0xFFE0E8E2);
         hint.setTextSize(26);
-        root.addView(hint, new LinearLayout.LayoutParams(-1, -2));
+        leftPanel.addView(hint, new LinearLayout.LayoutParams(-1, -2));
 
         Button add = new Button(this);
         add.setText("＋  IMPORT RESOURCE PACK");
@@ -70,20 +77,20 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         add.setBackground(pill(0xFF00C968));
         add.setElevation(dp(3));
         add.setOnClickListener(v -> importPack.launch(new String[]{"application/zip", "application/octet-stream"}));
-        root.addView(add, new LinearLayout.LayoutParams(-1, dp(52)));
+        leftPanel.addView(add, new LinearLayout.LayoutParams(-1, dp(52)));
 
         TextView heading = new TextView(this);
         heading.setText("INSTALLED PACKS  •  ZIP");
         heading.setTextColor(0xFF00E676);
         heading.setTextSize(16);
         heading.setPadding(0, dp(18), 0, dp(8));
-        root.addView(heading);
+        rightPanel.addView(heading);
 
         ScrollView scroll = new ScrollView(this);
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(list);
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        rightPanel.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         Button close = new Button(this);
         close.setText("BACK TO LAUNCHER");
@@ -91,7 +98,7 @@ public class FastXResourcePackActivity extends AppCompatActivity {
         close.setTextColor(Color.WHITE);
         close.setBackground(pill(0xFF183A28));
         close.setOnClickListener(v -> finish());
-        root.addView(close, new LinearLayout.LayoutParams(-1, dp(48)));
+        leftPanel.addView(close, new LinearLayout.LayoutParams(-1, dp(48)));
         setContentView(root);
         root.setAlpha(0f);
         root.setTranslationY(dp(14));
