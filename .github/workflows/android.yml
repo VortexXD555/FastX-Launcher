@@ -28,6 +28,17 @@ jobs:
           repository: TeamPojavLauncher/pojav-android-openjdk-build-multiarch
           ref: buildjre17-21
           path: openjdk-build
+      - name: Fix reusable Termux ELF cleaner build directory
+        working-directory: openjdk-build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("8_tarjdk.sh")
+          s = p.read_text()
+          if "mkdir build" not in s:
+              raise SystemExit("Expected ELF cleaner build-directory command was not found")
+          p.write_text(s.replace("mkdir build", "mkdir -p build"))
+          PY
       - name: Set up JDK 17 for Java 17 runtime build
         uses: actions/setup-java@v4
         with:
